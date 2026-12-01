@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>clima ê¢â¬â a previsêÂ£o do tempo respondida como decisêÂ£o, nêÂ£o como tabela</title>
@@ -10,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -45,7 +46,7 @@
   nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -74,7 +75,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -114,7 +115,7 @@
     <a class="sec" href="#exemplos">Exemplos</a>
     <a class="sec" href="#roadmap">Roadmap</a>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">ê°Å¸Åâ¢</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/clima" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-clima" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -127,7 +128,7 @@
       <p class="lead">Skill que consulta o tempo de qualquer cidade do mundo via Open-Meteo, sem API key, e responde com a decisêÂ£o na frente.</p>
       <div class="cta">
         <a class="btn" href="#guia">ComeêÂ§ar o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/clima" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-clima" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
     <figure><img src="assets/hero.png" alt="clima ê¢â¬â skill de previsêÂ£o do tempo para Claude Code"></figure>
@@ -182,7 +183,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clone e instale a skill</h3>
     <p>A pasta vai inteira pra <code>~/.claude/skills/</code>, com o <code>SKILL.md</code> dentro.</p>
-<pre><span class="k">git</span> clone <span class="s">https://github.com/linnoff88-dev/clima</span>
+<pre><span class="k">git</span> clone <span class="s">https://github.com/linnoff88-dev/arckhe-clima</span>
 <span class="k">cp</span> -r clima ~/.claude/skills/clima</pre>
   </div></div>
 
@@ -209,10 +210,10 @@ temperatura das capitais agora</pre>
   <div class="step"><div class="b">4</div><div>
     <h3>Ou rode o script direto</h3>
     <p>êÅ¡til quando vocêÂª quer os dados crus pra outra coisa ê¢â¬â o <code>--json</code> devolve tudo estruturado.</p>
-<pre><span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs <span class="s">"Porto Alegre"</span>
-<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs <span class="s">"SêÂ£o Paulo"</span> --horas
-<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs --lote capitais
-<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs --lote <span class="s">"Recife,Natal,Salvador"</span></pre>
+<pre><span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs <span class="s">"Porto Alegre"</span>
+<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs <span class="s">"SêÂ£o Paulo"</span> --horas
+<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote capitais
+<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote <span class="s">"Recife,Natal,Salvador"</span></pre>
   </div></div>
 
   <h3 style="margin-top:36px;margin-bottom:10px">Todas as opêÂ§êÂµes</h3>
@@ -295,7 +296,7 @@ Depois das 12h entra garoa e o vento sobe, entêÂ£o fecha antes do meio-dia.
   <div class="wrap">
     <div class="pill">Claude Code</div><div class="pill">Node 18+</div><div class="pill">Open-Meteo</div><div class="pill">Zero dependêÂªncias</div><div class="pill">Sem API key</div>
     <p style="margin-top:18px">clima êÂ· skill de previsêÂ£o do tempo êÂ·
-      <a href="https://github.com/linnoff88-dev/clima">linnoff88-dev/clima</a> êÂ·
+      <a href="https://github.com/linnoff88-dev/arckhe-clima">linnoff88-dev/clima</a> êÂ·
       <a href="https://ARCKHê AI">ARCKHê AI</a></p>
   </div>
 </footer>

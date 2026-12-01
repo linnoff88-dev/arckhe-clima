@@ -13,7 +13,7 @@ esforço no que importa: **responder a pergunta que a pessoa fez de verdade**.
 ## O script
 
 ```bash
-node ~/.claude/skills/clima/scripts/clima.mjs "<cidade>" [opções]
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs "<cidade>" [opções]
 ```
 
 | Opçêo | O que faz |
@@ -29,12 +29,12 @@ node ~/.claude/skills/clima/scripts/clima.mjs "<cidade>" [opções]
 Exemplos reais:
 
 ```bash
-node ~/.claude/skills/clima/scripts/clima.mjs "Porto Alegre"
-node ~/.claude/skills/clima/scripts/clima.mjs "Florianópolis" --dias 7
-node ~/.claude/skills/clima/scripts/clima.mjs "Sêo Paulo" --horas
-node ~/.claude/skills/clima/scripts/clima.mjs "Lisboa" --dia 2026-08-02 --horas
-node ~/.claude/skills/clima/scripts/clima.mjs --lote capitais
-node ~/.claude/skills/clima/scripts/clima.mjs --lote "Recife,Natal,Salvador"
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs "Porto Alegre"
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs "Florianópolis" --dias 7
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs "Sêo Paulo" --horas
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs "Lisboa" --dia 2026-08-02 --horas
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote capitais
+node ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote "Recife,Natal,Salvador"
 ```
 
 **Quando a pergunta compara lugares** ("temperatura das capitais", "onde tá mais
