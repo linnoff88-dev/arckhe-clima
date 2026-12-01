@@ -1,4 +1,4 @@
-[![arckhe-clima — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-clima/)
+[![arckhe-clima — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-clima/guia/index.html)
 
 # clima
 
