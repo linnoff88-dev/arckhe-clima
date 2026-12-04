@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>clima ê¢â¬â a previsêÂ£o do tempo respondida como decisêÂ£o, nêÂ£o como tabela</title>
-<meta name="description" content="Skill de Claude Code que consulta clima e previsêÂ£o de qualquer cidade do mundo via Open-Meteo, sem API key, e responde em PT-BR com a decisêÂ£o na frente: leva guarda-chuva ou nêÂ£o.">
+<title>clima — a previsão do tempo respondida como decisão, não como tabela</title>
+<meta name="description" content="Skill de Claude Code que consulta clima e previsão de qualquer cidade do mundo via Open-Meteo, sem API key, e responde em PT-BR com a decisão na frente: leva guarda-chuva ou não.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -37,8 +36,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -46,7 +45,7 @@
   nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -75,7 +74,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -100,22 +99,22 @@
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">ê°Å¸ÅÂ¦ê¯Â¸Â</span> clima</a>
+  <a class="brand" href="#top"><span class="emoji">🌦️</span> clima</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a class="inema" href="https://linnoff88-dev.github.io/arckhe-clima" target="_blank" rel="noopener">ARCKHÉ AI.CLUB</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-clima" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
-    <a class="sec" href="#oque">O que êÂ©</a>
+    <a class="sec" href="#oque">O que é</a>
     <a class="sec" href="#fluxo">Como funciona</a>
-    <a class="sec" href="#pre">PrêÂ©-requisitos</a>
+    <a class="sec" href="#pre">Pré-requisitos</a>
     <a class="sec" href="#guia">Guia de uso</a>
     <a class="sec" href="#exemplos">Exemplos</a>
     <a class="sec" href="#roadmap">Roadmap</a>
-    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">ê°Å¸Åâ¢</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-clima" target="_blank" rel="noopener">GitHub</a>
+    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/clima" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -123,51 +122,51 @@
   <div class="glow"></div>
   <div class="wrap">
     <div>
-      <span class="chip">Skill êÂ· Claude Code</span>
-      <h1>"Levo guarda-chuva?" merece um <span class="amb">sim ou nêÂ£o</span> ê¢â¬â nêÂ£o uma tabela.</h1>
-      <p class="lead">Skill que consulta o tempo de qualquer cidade do mundo via Open-Meteo, sem API key, e responde com a decisêÂ£o na frente.</p>
+      <span class="chip">Skill · Claude Code</span>
+      <h1>"Levo guarda-chuva?" merece um <span class="amb">sim ou não</span> — não uma tabela.</h1>
+      <p class="lead">Skill que consulta o tempo de qualquer cidade do mundo via Open-Meteo, sem API key, e responde com a decisão na frente.</p>
       <div class="cta">
-        <a class="btn" href="#guia">ComeêÂ§ar o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-clima" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn" href="#guia">Começar o guia</a>
+        <a class="btn ghost" href="https://github.com/inematds/clima" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/hero.png" alt="clima ê¢â¬â skill de previsêÂ£o do tempo para Claude Code"></figure>
+    <figure><img src="assets/hero.png" alt="clima — skill de previsão do tempo para Claude Code"></figure>
   </div>
 </header>
 
 <section id="oque"><div class="wrap">
-  <span class="chip">O que êÂ©</span>
-  <h2>PrevisêÂ£o do tempo que responde a pergunta certa</h2>
-  <p class="sub">A maior parte das perguntas sobre tempo nêÂ£o êÂ© sobre tempo ê¢â¬â êÂ© sobre uma decisêÂ£o que depende dele. A skill trata a previsêÂ£o como insumo, nêÂ£o como produto.</p>
+  <span class="chip">O que é</span>
+  <h2>Previsão do tempo que responde a pergunta certa</h2>
+  <p class="sub">A maior parte das perguntas sobre tempo não é sobre tempo — é sobre uma decisão que depende dele. A skill trata a previsão como insumo, não como produto.</p>
   <div class="grid g3">
-    <div class="card"><h3>ê°Å¸Å½Â¯ DecisêÂ£o na frente</h3><p>Pergunta fechada ganha resposta fechada. "Leva sim ê¢â¬â a chance bate 65% entre 15h e 18h." Os nêÂºmeros vêÂªm depois, e sêÂ³ os que importam pra <em>aquela</em> pergunta.</p></div>
-    <div class="card"><h3>ê°Å¸ââ Sem API key</h3><p>Usa a Open-Meteo: pêÂºblica, gratuita, cobertura mundial, previsêÂ£o de atêÂ© 16 dias. Nada de cadastro, chave no <code>.env</code> ou cota estourando no meio do mêÂªs.</p></div>
-    <div class="card"><h3>ê°Å¸âÅ  Modo lote</h3><p>Comparar lugares êÂ© uma requisiêÂ§êÂ£o sêÂ³ ê¢â¬â as 27 capitais do Brasil, ou qualquer lista de cidades, jêÂ¡ ordenadas da mais quente pra mais fria.</p></div>
+    <div class="card"><h3>🎯 Decisão na frente</h3><p>Pergunta fechada ganha resposta fechada. "Leva sim — a chance bate 65% entre 15h e 18h." Os números vêm depois, e só os que importam pra <em>aquela</em> pergunta.</p></div>
+    <div class="card"><h3>🔓 Sem API key</h3><p>Usa a Open-Meteo: pública, gratuita, cobertura mundial, previsão de até 16 dias. Nada de cadastro, chave no <code>.env</code> ou cota estourando no meio do mês.</p></div>
+    <div class="card"><h3>📊 Modo lote</h3><p>Comparar lugares é uma requisição só — as 27 capitais do Brasil, ou qualquer lista de cidades, já ordenadas da mais quente pra mais fria.</p></div>
   </div>
 </div></section>
 
 <section id="fluxo"><div class="wrap">
   <span class="chip">Como funciona</span>
-  <h2>Da frase solta ao nêÂºmero certo</h2>
-  <p class="sub">VocêÂª nêÂ£o chama comando nenhum: fala normalmente e a skill dispara. O trabalho chato ê¢â¬â achar a cidade, traduzir os 28 cêÂ³digos WMO, formatar em PT-BR ê¢â¬â jêÂ¡ vem pronto no script bundlado, entêÂ£o o Claude gasta o esforêÂ§o em interpretar o que vocêÂª quis saber.</p>
+  <h2>Da frase solta ao número certo</h2>
+  <p class="sub">Você não chama comando nenhum: fala normalmente e a skill dispara. O trabalho chato — achar a cidade, traduzir os 28 códigos WMO, formatar em PT-BR — já vem pronto no script bundlado, então o Claude gasta o esforço em interpretar o que você quis saber.</p>
   <div class="flow">
-    <span>VocêÂª pergunta em PT-BR</span><span class="arr">ê¢â â</span>
-    <span>Geocoding da cidade</span><span class="arr">ê¢â â</span>
-    <span>Open-Meteo</span><span class="arr">ê¢â â</span>
-    <span>Recorte do que importa</span><span class="arr">ê¢â â</span>
-    <span>DecisêÂ£o + 2-3 nêÂºmeros</span>
+    <span>Você pergunta em PT-BR</span><span class="arr">→</span>
+    <span>Geocoding da cidade</span><span class="arr">→</span>
+    <span>Open-Meteo</span><span class="arr">→</span>
+    <span>Recorte do que importa</span><span class="arr">→</span>
+    <span>Decisão + 2-3 números</span>
   </div>
   <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>ê°Å¸âÂºê¯Â¸Â Acha a cidade sozinho</h3><p>Nome em portuguêÂªs, com ou sem acento, Brasil ou exterior. Se nêÂ£o existir, ele avisa em vez de chutar outra parecida.</p></div>
-    <div class="card"><h3>ê°Å¸â¢Â Escolhe o recorte</h3><p>Pergunta de horêÂ¡rio puxa o hora a hora; pergunta de fim de semana puxa os dias; pergunta de comparaêÂ§êÂ£o puxa o lote.</p></div>
-    <div class="card"><h3>ê¢Å¡Â ê¯Â¸Â Mostra a ambiguidade</h3><p>HomêÂ´nimas grandes o bastante pra confundir (Springfield tem quatro) aparecem no aviso. Vilarejo irrelevante, nêÂ£o ê¢â¬â seria sêÂ³ ruêÂ­do.</p></div>
+    <div class="card"><h3>🗺️ Acha a cidade sozinho</h3><p>Nome em português, com ou sem acento, Brasil ou exterior. Se não existir, ele avisa em vez de chutar outra parecida.</p></div>
+    <div class="card"><h3>🕐 Escolhe o recorte</h3><p>Pergunta de horário puxa o hora a hora; pergunta de fim de semana puxa os dias; pergunta de comparação puxa o lote.</p></div>
+    <div class="card"><h3>⚠️ Mostra a ambiguidade</h3><p>Homônimas grandes o bastante pra confundir (Springfield tem quatro) aparecem no aviso. Vilarejo irrelevante, não — seria só ruído.</p></div>
   </div>
 </div></section>
 
 <section id="pre"><div class="wrap">
-  <span class="chip">PrêÂ©-requisitos</span>
+  <span class="chip">Pré-requisitos</span>
   <h2>Node 18 e mais nada</h2>
-  <p class="sub">Sem dependêÂªncias, sem <code>npm install</code>, sem chave de API, sem serviêÂ§o no ar. O script usa o <code>fetch</code> nativo do Node.</p>
+  <p class="sub">Sem dependências, sem <code>npm install</code>, sem chave de API, sem serviço no ar. O script usa o <code>fetch</code> nativo do Node.</p>
   <div class="grid g3">
     <div class="card"><h3>Claude Code</h3><p>O CLI da Anthropic, que carrega skills da pasta <code>~/.claude/skills/</code>.</p><pre><span class="k">claude</span> --version</pre></div>
     <div class="card"><h3>Node 18+</h3><p>Precisa do <code>fetch</code> global, que entrou no Node 18.</p><pre><span class="k">node</span> --version   <span class="c"># v18 ou maior</span></pre></div>
@@ -176,128 +175,128 @@
 </div></section>
 
 <section id="guia"><div class="wrap">
-  <span class="chip">Guia de uso êÂ· passo a passo</span>
+  <span class="chip">Guia de uso · passo a passo</span>
   <h2>Instalar e perguntar</h2>
-  <p class="sub">TrêÂªs passos atêÂ© a primeira resposta. O resto êÂ© conversa normal.</p>
+  <p class="sub">Três passos até a primeira resposta. O resto é conversa normal.</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Clone e instale a skill</h3>
     <p>A pasta vai inteira pra <code>~/.claude/skills/</code>, com o <code>SKILL.md</code> dentro.</p>
-<pre><span class="k">git</span> clone <span class="s">https://github.com/linnoff88-dev/arckhe-clima</span>
+<pre><span class="k">git</span> clone <span class="s">https://github.com/inematds/clima</span>
 <span class="k">cp</span> -r clima ~/.claude/skills/clima</pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
     <h3>Confirme que registrou</h3>
-    <p>No Claude Code, liste as skills disponêÂ­veis.</p>
+    <p>No Claude Code, liste as skills disponíveis.</p>
 <pre><span class="k">/skills</span>   <span class="c"># clima deve aparecer na lista</span></pre>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
     <h3>Pergunte em linguagem natural</h3>
-    <p>VocêÂª nêÂ£o precisa dizer "consulte o clima" ê¢â¬â a skill dispara tambêÂ©m nas perguntas indiretas, que sêÂ£o a maioria.</p>
+    <p>Você não precisa dizer "consulte o clima" — a skill dispara também nas perguntas indiretas, que são a maioria.</p>
 <pre><span class="c"># direta</span>
-como têÂ¡ o tempo em Floripa?
+como tá o tempo em Floripa?
 
-<span class="c"># decisêÂ£o</span>
-posso gravar externa amanhêÂ£ de manhêÂ£?
+<span class="c"># decisão</span>
+posso gravar externa amanhã de manhã?
 levo guarda-chuva hoje?
 
-<span class="c"># comparaêÂ§êÂ£o</span>
+<span class="c"># comparação</span>
 temperatura das capitais agora</pre>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
     <h3>Ou rode o script direto</h3>
-    <p>êÅ¡til quando vocêÂª quer os dados crus pra outra coisa ê¢â¬â o <code>--json</code> devolve tudo estruturado.</p>
-<pre><span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs <span class="s">"Porto Alegre"</span>
-<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs <span class="s">"SêÂ£o Paulo"</span> --horas
-<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote capitais
-<span class="k">node</span> ~/.claude/skills/arckhe-clima/scripts/clima.mjs --lote <span class="s">"Recife,Natal,Salvador"</span></pre>
+    <p>Útil quando você quer os dados crus pra outra coisa — o <code>--json</code> devolve tudo estruturado.</p>
+<pre><span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs <span class="s">"Porto Alegre"</span>
+<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs <span class="s">"São Paulo"</span> --horas
+<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs --lote capitais
+<span class="k">node</span> ~/.claude/skills/clima/scripts/clima.mjs --lote <span class="s">"Recife,Natal,Salvador"</span></pre>
   </div></div>
 
-  <h3 style="margin-top:36px;margin-bottom:10px">Todas as opêÂ§êÂµes</h3>
+  <h3 style="margin-top:36px;margin-bottom:10px">Todas as opções</h3>
   <div class="tablewrap"><table>
-    <tr><th>OpêÂ§êÂ£o</th><th>O que faz</th></tr>
-    <tr><td><code>(nada)</code></td><td>agora + prêÂ³ximos 3 dias ê¢â¬â cobre a maioria das perguntas</td></tr>
-    <tr><td><code>--dias N</code></td><td>previsêÂ£o de N dias, de 1 a 16</td></tr>
-    <tr><td><code>--horas</code></td><td>hora a hora das 06h êÂ s 22h, de 2 em 2, hoje e amanhêÂ£</td></tr>
-    <tr><td><code>--dia AAAA-MM-DD</code></td><td>foca num dia especêÂ­fico; combine com <code>--horas</code></td></tr>
+    <tr><th>Opção</th><th>O que faz</th></tr>
+    <tr><td><code>(nada)</code></td><td>agora + próximos 3 dias — cobre a maioria das perguntas</td></tr>
+    <tr><td><code>--dias N</code></td><td>previsão de N dias, de 1 a 16</td></tr>
+    <tr><td><code>--horas</code></td><td>hora a hora das 06h às 22h, de 2 em 2, hoje e amanhã</td></tr>
+    <tr><td><code>--dia AAAA-MM-DD</code></td><td>foca num dia específico; combine com <code>--horas</code></td></tr>
     <tr><td><code>--lote capitais</code></td><td>as 27 capitais do Brasil, ordenadas por temperatura</td></tr>
-    <tr><td><code>--lote "A,B,C"</code></td><td>compara as cidades listadas, em qualquer paêÂ­s</td></tr>
+    <tr><td><code>--lote "A,B,C"</code></td><td>compara as cidades listadas, em qualquer país</td></tr>
     <tr><td><code>--json</code></td><td>dados crus, pra montar tabela ou calcular algo</td></tr>
   </table></div>
 </div></section>
 
 <section id="exemplos"><div class="wrap">
   <span class="chip">Exemplos</span>
-  <h2>SaêÂ­da de verdade</h2>
-  <p class="sub">Tudo abaixo saiu do script rodando, nêÂ£o êÂ© ilustraêÂ§êÂ£o.</p>
+  <h2>Saída de verdade</h2>
+  <p class="sub">Tudo abaixo saiu do script rodando, não é ilustração.</p>
   <div class="grid g2">
     <div class="card">
-      <h3>ê°Å¸ÅÂ¦ê¯Â¸Â Consulta padrêÂ£o</h3>
-      <p style="margin-bottom:12px">Agora + 3 dias, com nascer e pêÂ´r do sol.</p>
+      <h3>🌦️ Consulta padrão</h3>
+      <p style="margin-bottom:12px">Agora + 3 dias, com nascer e pôr do sol.</p>
 <pre><span class="c">$ node scripts/clima.mjs "Porto Alegre"</span>
 
-ê°Å¸âÂ Porto Alegre, Rio Grande do Sul, Brasil
+📍 Porto Alegre, Rio Grande do Sul, Brasil
 
-AGORA (16:00) ê¢â¬â ê¢Ëâ¬ê¯Â¸Â cêÂ©u limpo
-  19.7êÂ°C (sensaêÂ§êÂ£o 18.4êÂ°C) êÂ· umidade 68% êÂ· vento 16.9 km/h
+AGORA (16:00) — ☀️ céu limpo
+  19.7°C (sensação 18.4°C) · umidade 68% · vento 16.9 km/h
 
-PREVISêÆO
-  30/07 hoje    ê°Å¸ÅÂ¦ê¯Â¸Â garoa fraca      14ê¢â¬â21êÂ°C êÂ· chuva   6%
-  31/07 amanhêÂ£  ê¢ËÂê¯Â¸Â nublado          14ê¢â¬â24êÂ°C êÂ· chuva   0%
-  01/08 sêÂ¡bado  ê°Å¸ÅÂ¦ê¯Â¸Â pancadas fracas  15ê¢â¬â30êÂ°C êÂ· chuva  49%
-  sol hoje: nasce 07:11 êÂ· se pêÂµe 17:51</pre>
+PREVISÃO
+  30/07 hoje    🌦️ garoa fraca      14–21°C · chuva   6%
+  31/07 amanhã  ☁️ nublado          14–24°C · chuva   0%
+  01/08 sábado  🌦️ pancadas fracas  15–30°C · chuva  49%
+  sol hoje: nasce 07:11 · se põe 17:51</pre>
     </div>
     <div class="card">
-      <h3>ê°Å¸âÅ  Modo lote</h3>
-      <p style="margin-bottom:12px">27 capitais numa requisiêÂ§êÂ£o, jêÂ¡ ordenadas, com a amplitude no fim.</p>
+      <h3>📊 Modo lote</h3>
+      <p style="margin-bottom:12px">27 capitais numa requisição, já ordenadas, com a amplitude no fim.</p>
 <pre><span class="c">$ node scripts/clima.mjs --lote capitais</span>
 
-ê°Å¸ÅÂ¡ê¯Â¸Â  agora ê¢â¬â 27 lugares em fusos diferentes
+🌡️  agora — 27 lugares em fusos diferentes
 
-   34.9êÂ°C  sens 33.4êÂ°C  Palmas/TO      ê¢Ëâ¬ê¯Â¸Â cêÂ©u limpo
-   33.8êÂ°C  sens 35.3êÂ°C  Manaus/AM      ê¢Ëâ¬ê¯Â¸Â cêÂ©u limpo
-   33.8êÂ°C  sens 37.4êÂ°C  Porto Velho/RO ê¢ËÂê¯Â¸Â nublado
+   34.9°C  sens 33.4°C  Palmas/TO      ☀️ céu limpo
+   33.8°C  sens 35.3°C  Manaus/AM      ☀️ céu limpo
+   33.8°C  sens 37.4°C  Porto Velho/RO ☁️ nublado
    ...
-   19.3êÂ°C  sens 19.0êÂ°C  SêÂ£o Paulo/SP   ê¢ËÂê¯Â¸Â nublado
-   17.2êÂ°C  sens 16.4êÂ°C  Curitiba/PR    ê¢ËÂê¯Â¸Â nublado
+   19.3°C  sens 19.0°C  São Paulo/SP   ☁️ nublado
+   17.2°C  sens 16.4°C  Curitiba/PR    ☁️ nublado
 
-  amplitude: 17.8êÂ°C entre Palmas/TO e Curitiba/PR</pre>
+  amplitude: 17.8°C entre Palmas/TO e Curitiba/PR</pre>
     </div>
   </div>
   <div class="card" style="margin-top:16px">
-    <h3>ê°Å¸Å½Â¯ O que a skill faz com esses dados</h3>
-    <p style="margin-bottom:12px">Os nêÂºmeros acima viram resposta. Repare que nenhuma delas comeêÂ§a pela tabela.</p>
+    <h3>🎯 O que a skill faz com esses dados</h3>
+    <p style="margin-bottom:12px">Os números acima viram resposta. Repare que nenhuma delas começa pela tabela.</p>
 <pre><span class="c"># "levo guarda-chuva hoje?"</span>
-Leva sim. A chance de chuva em Porto Alegre bate 65% entre 15h e 18h ê¢â¬â
-de manhêÂ£ têÂ¡ seco, mas se vocêÂª voltar de tarde pega. MêÂ¡xima de 21êÂ°C.
+Leva sim. A chance de chuva em Porto Alegre bate 65% entre 15h e 18h —
+de manhã tá seco, mas se você voltar de tarde pega. Máxima de 21°C.
 
-<span class="c"># "posso gravar externa amanhêÂ£ de manhêÂ£?"</span>
-DêÂ¡, e a manhêÂ£ êÂ© a melhor janela. Entre 8h e 11h fica nublado sem chuva
-(4-5%), 15-19êÂ°C, vento fraco de 5-6 km/h ê¢â¬â nada que atrapalhe êÂ¡udio.
-Depois das 12h entra garoa e o vento sobe, entêÂ£o fecha antes do meio-dia.</pre>
+<span class="c"># "posso gravar externa amanhã de manhã?"</span>
+Dá, e a manhã é a melhor janela. Entre 8h e 11h fica nublado sem chuva
+(4-5%), 15-19°C, vento fraco de 5-6 km/h — nada que atrapalhe áudio.
+Depois das 12h entra garoa e o vento sobe, então fecha antes do meio-dia.</pre>
   </div>
 </div></section>
 
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
-  <h2>Onde estêÂ¡ e pra onde vai</h2>
-  <p class="sub">A skill nasceu de uma conversa e cresceu por uso: o modo lote sêÂ³ existe porque a pergunta "temperatura das capitais" expêÂ´s que faltava.</p>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Consulta de uma cidade</strong><span>Agora, N dias (atêÂ© 16), hora a hora e dia especêÂ­fico. Geocoding mundial em portuguêÂªs, 28 cêÂ³digos WMO traduzidos com emoji, saêÂ­da em êÂ°C / % / mm / km/h.</span></div></div>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Modo lote</strong><span>Atalho <code>capitais</code> com as 27 jêÂ¡ georreferenciadas (uma requisiêÂ§êÂ£o, sem 27 geocodings) ou lista livre de cidades. Ordena por temperatura e calcula a amplitude.</span></div></div>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>DesambiguaêÂ§êÂ£o honesta</strong><span>HomêÂ´nimas relevantes viram aviso (Springfield tem quatro nos EUA); irrelevantes sêÂ£o filtradas por populaêÂ§êÂ£o. No lote o rêÂ³tulo mostra estado ou paêÂ­s ê¢â¬â porque "Nova York" casa com Nova Iorque/MaranhêÂ£o, que existe.</span></div></div>
-  <div class="phase"><div class="tag">PrêÂ³ximo</div><div class="d"><strong>AvaliaêÂ§êÂ£o com casos de teste</strong><span>O <code>evals/evals.json</code> tem quatro casos escritos com critêÂ©rios; falta rodar o loop comparando com e sem a skill pra medir se o "decisêÂ£o na frente" pega de verdade.</span></div></div>
-  <div class="phase"><div class="tag">Ideia</div><div class="d"><strong>Qualidade do ar e êÂ­ndice UV</strong><span>A Open-Meteo tem endpoint de qualidade do ar e de UV. Encaixaria nas perguntas de saêÂºde e de exposiêÂ§êÂ£o ao sol, que hoje ficam de fora.</span></div></div>
+  <h2>Onde está e pra onde vai</h2>
+  <p class="sub">A skill nasceu de uma conversa e cresceu por uso: o modo lote só existe porque a pergunta "temperatura das capitais" expôs que faltava.</p>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Consulta de uma cidade</strong><span>Agora, N dias (até 16), hora a hora e dia específico. Geocoding mundial em português, 28 códigos WMO traduzidos com emoji, saída em °C / % / mm / km/h.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Modo lote</strong><span>Atalho <code>capitais</code> com as 27 já georreferenciadas (uma requisição, sem 27 geocodings) ou lista livre de cidades. Ordena por temperatura e calcula a amplitude.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Desambiguação honesta</strong><span>Homônimas relevantes viram aviso (Springfield tem quatro nos EUA); irrelevantes são filtradas por população. No lote o rótulo mostra estado ou país — porque "Nova York" casa com Nova Iorque/Maranhão, que existe.</span></div></div>
+  <div class="phase"><div class="tag">Próximo</div><div class="d"><strong>Avaliação com casos de teste</strong><span>O <code>evals/evals.json</code> tem quatro casos escritos com critérios; falta rodar o loop comparando com e sem a skill pra medir se o "decisão na frente" pega de verdade.</span></div></div>
+  <div class="phase"><div class="tag">Ideia</div><div class="d"><strong>Qualidade do ar e índice UV</strong><span>A Open-Meteo tem endpoint de qualidade do ar e de UV. Encaixaria nas perguntas de saúde e de exposição ao sol, que hoje ficam de fora.</span></div></div>
 </div></section>
 
 <footer>
   <div class="wrap">
-    <div class="pill">Claude Code</div><div class="pill">Node 18+</div><div class="pill">Open-Meteo</div><div class="pill">Zero dependêÂªncias</div><div class="pill">Sem API key</div>
-    <p style="margin-top:18px">clima êÂ· skill de previsêÂ£o do tempo êÂ·
-      <a href="https://github.com/linnoff88-dev/arckhe-clima">linnoff88-dev/clima</a> êÂ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
+    <div class="pill">Claude Code</div><div class="pill">Node 18+</div><div class="pill">Open-Meteo</div><div class="pill">Zero dependências</div><div class="pill">Sem API key</div>
+    <p style="margin-top:18px">clima · skill de previsão do tempo ·
+      <a href="https://github.com/inematds/clima">linnoff88-dev/clima</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-clima">ARCKHÉ AI.CLUB</a></p>
   </div>
 </footer>
 
@@ -305,10 +304,10 @@ Depois das 12h entra garoa e o vento sobe, entêÂ£o fecha antes do meio-dia.
   (function(){
     var KEY='clima-theme';
     var b=document.body, t=document.getElementById('themeToggle');
-    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='ê¢Ëâ¬ê¯Â¸Â'; }
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){
       var light=b.classList.toggle('light');
-      t.textContent=light?'ê¢Ëâ¬ê¯Â¸Â':'ê°Å¸Åâ¢';
+      t.textContent=light?'☀️':'🌙';
       localStorage.setItem(KEY, light?'light':'dark');
     });
   })();
